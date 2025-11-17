@@ -1,8 +1,12 @@
 const express = require("express");
 const users = require("./MOCK_DATA.json")
+const fs = require("fs")
 
 const app = express();
 const PORT = 8000;
+
+//Middleware - Plugin
+app.use(express.urlencoded({extended:false}));
 
 //Routes
 app.get('/users', (req, res)=>{
@@ -38,10 +42,16 @@ app.route('/api/users/:id').get((req, res)=>{
 
 
 
-// app.post('/api/users' , (req , res)=>{
-//     // TODO : Create new user
-//     return res.json({status: "pending"});
-// })
+app.post('/api/users' , (req , res)=>{
+    // TODO : Create new user
+    const  body = req.body;
+    users.push({...body , id:users.length+1});
+    fs.writeFile('./MOCK_DATA.json', JSON.stringify(users), (err , data)=>{
+        return res.json({status:"pending"});
+    })
+    console.log(body);
+    return res.json({status: "sucess", id:users.length});
+});
 
 // app.patch('/api/users/:id' , (req , res)=>{
 //     // TODO : Edit the user with id
