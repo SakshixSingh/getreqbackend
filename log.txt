@@ -1,0 +1,7 @@
+1763709151329 : ::1  GET : /api/users 
+1763709156602 : ::1  GET : /api/users/67 
+1763709165651 : ::1  POST : /api/users/ 
+1763709246339 : ::1  POST : /api/users/ 
+1763709255351 : ::1  GET : /api/users/ 
+1763709563132 : ::1  POST : /api/users/ 
+1763709609416 : ::1  POST : /api/users/ 
